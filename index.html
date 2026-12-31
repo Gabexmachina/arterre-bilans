@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTERRE — Bilans Digitaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2A6B45;--green-d:#1D4D31;--orange:#E07B2A;--white:#fff;--ink:#1A2B1E;--muted:#6B7280;--border:#E5E7EB;--bg:#F8FAF9}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.header{background:var(--green-d)}
+.header-inner{max-width:1200px;margin:0 auto;padding:40px 48px 48px}
+.brand{font-weight:800;letter-spacing:4px;color:#fff;font-size:22px;margin-bottom:40px;display:flex;justify-content:space-between;align-items:center}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,5vw,56px);color:#fff;line-height:1.1;margin-bottom:16px;font-weight:400}
+h1 em{font-style:italic;color:rgba(255,255,255,.6)}
+.sub{font-size:15px;color:rgba(255,255,255,.55);max-width:520px;line-height:1.6}
+.stats{background:#fff;border-bottom:1px solid var(--border)}
+.stats-in{max-width:1200px;margin:0 auto;padding:0 48px;display:flex}
+.stat{padding:18px 32px 18px 0;margin-right:32px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.stat:last-child{border-right:none}
+.sl{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.sv{font-size:22px;font-weight:800}
+.main{max-width:1200px;margin:0 auto;padding:48px 48px 80px}
+.sh{display:flex;justify-content:space-between;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.st{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.sc{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s;animation:up .4s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(42,107,69,.12);border-color:var(--green)}
+.ch{background:var(--green-d);padding:24px 24px 20px;position:relative}
+.cm{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;line-height:1;margin-bottom:4px}
+.cy{font-size:12px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase}
+.cs{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:12px;background:rgba(22,163,74,.3);border:1px solid rgba(22,163,74,.5);color:#86EFAC}
+.cb{padding:20px 24px;flex:1}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.kl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.kv{font-size:20px;font-weight:800;line-height:1.2}
+.kv .v{font-size:11px;font-weight:600;color:#16A34A;margin-left:4px}
+.kv .v.neg{color:#DC2626}
+.cf{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.cta{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.5px;text-transform:uppercase}
+.empty{grid-column:1/-1;text-align:center;padding:80px 40px;color:var(--muted)}
+.footer{background:var(--green-d);padding:28px 48px;color:rgba(255,255,255,.4);font-size:12px;display:flex;justify-content:space-between}
+.footer strong{color:rgba(255,255,255,.55)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:768px){.header-inner,.main,.footer{padding-left:24px;padding-right:24px}.stats-in{padding:0 24px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+  <div class="brand"><span>ARTERRE</span><span class="badge">Extranet &amp; applications</span></div>
+  <div class="eyebrow">Performances digitales</div>
+  <h1>Bilans mensuels<br><em>Arterre</em></h1>
+  <p class="sub">Analyse des performances mensuelles d'arterre.net et des applications mobiles Arterre iOS et Android.</p>
+</div></header>
+<div class="stats"><div class="stats-in">
+  <div class="stat"><span class="sl">Bilans publiés</span><span class="sv" id="statCount">—</span></div>
+  <div class="stat"><span class="sl">Dernier mois</span><span class="sv" id="statLast">—</span></div>
+</div></div>
+<main class="main">
+  <div class="sh"><span class="st">Tous les bilans</span><span class="sc" id="count">Chargement…</span></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="footer"><span>Bilans Digitaux Mensuels · Arterre</span><span>Powered by <strong>Growth Ex Machina</strong></span></footer>
+<script>
+var fmt=function(n){return Number(n).toLocaleString('fr-FR')};
+var MS={janvier:'Jan',février:'Fév',mars:'Mars',avril:'Avr',mai:'Mai',juin:'Juin',juillet:'Juil',août:'Août',septembre:'Sep',octobre:'Oct',novembre:'Nov',décembre:'Déc'};
+function card(b,i){
+  var p=b.mois.split(' '),m=MS[p[0].toLowerCase()]||p[0],k=b.kpis||{};
+  var v=(k.visites_var||k.visites_var===0)?'<span class="v'+(k.visites_var<0?' neg':'')+'">'+(k.visites_var>0?'+':'')+String(k.visites_var).replace('.',',')+' %</span>':'';
+  return '<a class="card" href="'+b.url+'" target="_blank" rel="noopener" style="animation-delay:'+(i*80)+'ms">'
+   +'<div class="ch"><div class="cm">'+m+' '+(p[1]||'')+'</div><div class="cy">Bilan mensuel · Arterre</div><span class="cs">'+(b.status||'Publié')+'</span></div>'
+   +'<div class="cb"><div class="kp">'
+   +'<div><div class="kl">Visites arterre.net</div><div class="kv">'+fmt(k.visites||0)+v+'</div></div>'
+   +'<div><div class="kl">Pages vues</div><div class="kv">'+fmt(k.pages_vues||0)+'</div></div>'
+   +'<div><div class="kl">Utilisateurs</div><div class="kv">'+fmt(k.utilisateurs||0)+'</div></div>'
+   +'<div><div class="kl">Visites applications</div><div class="kv">'+fmt(k.apps_visites||0)+'</div></div>'
+   +'</div></div><div class="cf"><span class="cta">Voir le bilan →</span></div></a>';
+}
+fetch('arterre.json?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var a=(d.bilans||[]).sort(function(x,y){return y.periode.localeCompare(x.periode)});
+  document.getElementById('count').textContent=a.length+(a.length>1?' bilans':' bilan');
+  if(!a.length){document.getElementById('grid').innerHTML='<div class="empty">Aucun bilan publié</div>';return}
+  document.getElementById('statCount').textContent=a.length;
+  document.getElementById('statLast').textContent=a[0].mois;
+  document.getElementById('grid').innerHTML=a.map(card).join('');
+}).catch(function(){document.getElementById('count').textContent='Données indisponibles'});
+</script>
+</body>
+</html>
