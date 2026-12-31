@@ -1,0 +1,6 @@
+{
+  "bilans": [
+    {"mois":"Novembre 2026","mois_slug":"novembre-2026","annee":"2026","periode":"2026-11","url":"bilans/2026-11/bilan-arterre-novembre-2026.html","generated_at":"2026-12-31T14:30:00Z","status":"Publié","kpis":{"visites":91162,"visites_var":-10.3,"pages_vues":349697,"utilisateurs":4059,"apps_visites":12457,"apps_utilisateurs":767}},
+    {"mois":"Octobre 2026","mois_slug":"octobre-2026","annee":"2026","periode":"2026-10","url":"bilans/2026-10/bilan-arterre-octobre-2026.html","generated_at":"2026-11-20T10:00:00Z","status":"Publié","kpis":{"visites":101644,"visites_var":-10.5,"pages_vues":401000,"utilisateurs":4128,"apps_visites":15986,"apps_utilisateurs":809}}
+  ]
+}
